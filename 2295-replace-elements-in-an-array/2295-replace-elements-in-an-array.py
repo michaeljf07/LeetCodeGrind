@@ -1,13 +1,14 @@
 class Solution:
     def arrayChange(self, nums: list[int], operations: list[list[int]]) -> list[int]:
-        new_to_idx = {} # (new_val) -> idx in nums
+        val_to_idx = {}
         for i, num in enumerate(nums):
-            new_to_idx[num] = i
-
+            val_to_idx[num] = i
+        
         for old, new in operations:
-            nums_idx = new_to_idx[old]
-            nums[nums_idx] = new
-            del new_to_idx[old]
-            new_to_idx[new] = nums_idx
+            idx = val_to_idx[old]
+            del val_to_idx[old]
+            val_to_idx[new] = idx
+            nums[idx] = new
         
         return nums
+        
