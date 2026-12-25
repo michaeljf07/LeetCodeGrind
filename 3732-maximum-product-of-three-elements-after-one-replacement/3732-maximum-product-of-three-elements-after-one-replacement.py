@@ -1,19 +1,18 @@
 class Solution:
     def maxProduct(self, nums: List[int]) -> int:
-        replace_abs_val = 10**5
+        REPLACE_ABS_VAL = 10**5
 
         first_largest, second_largest = 0, 0
-
         for num in nums:
             abs_num = abs(num)
-            if abs_num > first_largest:
-                # abs_num is now the first_largest, and we make the current first_largest
-                # the second_largest (shift down)
-                first_largest, second_largest = abs_num, first_largest
-            elif abs_num > second_largest:
-                second_largest = abs_num
+            if abs_num > abs(first_largest):
+                second_largest = first_largest
+                first_largest = num
+            elif abs_num > abs(second_largest):
+                second_largest = num
         
         max_product = first_largest * second_largest
-        max_product *= replace_abs_val if max_product >= 0 else -replace_abs_val
+        max_product *= REPLACE_ABS_VAL if max_product >= 0 else -REPLACE_ABS_VAL
 
         return max_product
+
