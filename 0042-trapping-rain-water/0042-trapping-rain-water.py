@@ -1,13 +1,17 @@
 class Solution:
     def trap(self, height: List[int]) -> int:
-        if not height:
-            return 0
-
         trapped_water = 0
-        left, right = 0, len(height) - 1
-        left_max, right_max = height[left], height[right]
+        
+        left = 0
+        right = len(height) - 1
+
+        # The max heights from the left and right seen so far
+        left_max = height[left]
+        right_max = height[right]
 
         while left < right:
+            # We close the window from the side with smaller max height
+            # because the height of the container is limited by it
             if left_max <= right_max:
                 left += 1
                 left_max = max(left_max, height[left])
