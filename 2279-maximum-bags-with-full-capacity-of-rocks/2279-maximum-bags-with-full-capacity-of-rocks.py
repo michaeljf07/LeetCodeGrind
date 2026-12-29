@@ -18,9 +18,9 @@ class Solution:
 
         full_bags = 0
         for remaining in remaining_space:
+            if additionalRocks < remaining:
+                return full_bags
             additionalRocks -= remaining
             full_bags += 1
-            if additionalRocks <= 0:
-                return full_bags
 
         return full_bags
