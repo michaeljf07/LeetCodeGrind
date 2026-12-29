@@ -1,20 +1,26 @@
 class Solution:
     def maximumBags(self, capacity: list[int], rocks: list[int], additionalRocks: int) -> int:
-        remaining_space = []
+        """
+        1. create a list of the remaining space in each of the bags
+        2. sort the remaining space list in ascending order (smaller number means closer to being full)
+            - Greedy => only put additional rocks in the bags that are closest to being full
+        3. iterate over the sorted remaining list
+        4. subtract the remaining space from additionalRocks
+        5. if additionalRocks < 0, then return
+        """
+
+        remaining_space: list[int] = []
         for i in range(len(rocks)):
             remaining = capacity[i] - rocks[i]
             remaining_space.append(remaining)
-
+        
         remaining_space.sort()
 
-        max_bags = 0
+        full_bags = 0
         for remaining in remaining_space:
-            # Not enough rocks to fill this bag (or any larger bag after it)
-            if remaining > additionalRocks:
-                return max_bags
-
             additionalRocks -= remaining
-            max_bags += 1
+            full_bags += 1
+            if additionalRocks <= 0:
+                return full_bags
 
-        return max_bags
-
+        return full_bags
