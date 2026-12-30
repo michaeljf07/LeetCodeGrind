@@ -1,12 +1,11 @@
 class Solution:
-    def maxSubArray(self, nums: List[int]) -> int:
-        max_sum = float("-inf")
-        cur_sum = 0
+    def maxSubArray(self, nums: list[int]) -> int:
+        cur = best = nums[0]
 
-        for num in nums:
-            cur_sum += num
-            max_sum = max(max_sum, cur_sum)
-            if cur_sum < 0:
-                cur_sum = 0
+        for num in nums[1:]:
+            # cur = cur + num => extend subarray
+            # cur = num => start new subarray from num because num is larger than the previous subarray sum
+            cur = max(num, cur + num)
+            best = max(best, cur)
 
-        return max_sum
+        return best
