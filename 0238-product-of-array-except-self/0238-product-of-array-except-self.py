@@ -1,22 +1,24 @@
 class Solution:
     def productExceptSelf(self, nums: List[int]) -> List[int]:
+        answer = []
+
         total_product = 1
-        num_zeros = 0
+        num_zeroes = 0
         for num in nums:
             if num == 0:
-                num_zeros += 1
+                num_zeroes += 1
             else:
                 total_product *= num
-
-        if num_zeros >= 2:
-            return [0] * len(nums)
         
-        res = [0] * len(nums)
-        for i, num in enumerate(nums):
-            if num_zeros == 1:
-                if nums[i] == 0:
-                    res[i] = total_product
-            else:
-                res[i] = total_product // num
+        for num in nums:
+            if num_zeroes > 1:
+                return [0] * len(nums)
 
-        return res
+            if num_zeroes == 1 and num == 0:
+                answer.append(total_product)
+            elif num_zeroes == 1:
+                answer.append(0)
+            else:
+                answer.append(total_product // num)
+
+        return answer
