@@ -1,20 +1,20 @@
 class Solution:
     def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:
-        res = []
+        unique_combs = []
         candidates.sort()
 
-        def dfs(i: int, path: list[int], total: int):
-            if total == target:
-                res.append(path.copy())
+        def backtrack(candidates_idx: int, path: list[int], cur_sum: int) -> None:
+            if cur_sum == target:
+                unique_combs.append(path.copy())
                 return
             
-            for j in range(i, len(candidates)):
-                if total + candidates[j] > target:
-                    break
-                
-                path.append(candidates[j])
-                dfs(j, path, total + candidates[j])
-                path.pop()
+            if target - cur_sum < candidates[candidates_idx]:
+                return
 
-        dfs(0, [], 0)
-        return res
+            for i in range(candidates_idx, len(candidates)):
+                path.append(candidates[i])
+                backtrack(i, path, cur_sum + candidates[i])
+                path.pop()
+        
+        backtrack(0, [], 0)
+        return unique_combs
